@@ -1,0 +1,33 @@
+WM_PROJECT_VERSION=v2606
+WM_PROJECT_DIR=/usr/lib/openfoam/openfoam2606
+FOAM_TUTORIALS=/usr/lib/openfoam/openfoam2606/tutorials
+openfoam2606:amd64	2606.0~rc2-1
+Available CPUs
+6
+CPU CORE SOCKET
+  0    0      0
+  1    1      0
+  2    2      0
+  3    3      0
+  4    4      0
+  5    5      0
+Memory in GiB and MiB
+               total        used        free      shared  buff/cache   available
+Mem:               3           1           0           0           2           2
+Swap:              1           0           0
+               total        used        free      shared  buff/cache   available
+Mem:            3916        1436         171          62        2529        2479
+Swap:           1024           4        1019
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   51G  906G   6% /
+D:\             954G  471G  484G  50% /mnt/d
+simpleFoam /usr/lib/openfoam/openfoam2606/platforms/linux64GccDPInt32Opt/bin/simpleFoam
+potentialFoam /usr/lib/openfoam/openfoam2606/platforms/linux64GccDPInt32Opt/bin/potentialFoam
+paraview /usr/bin/paraview
+pvbatch /usr/bin/pvbatch
+pvpython /usr/bin/pvpython
+gmsh /usr/bin/gmsh
+python3 /usr/bin/python3
+git /usr/bin/git
+ffmpeg missing
+Tutorial /usr/lib/openfoam/openfoam2606/tutorials/incompressible/simpleFoam/motorBike
