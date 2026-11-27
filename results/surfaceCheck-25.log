@@ -1,0 +1,81 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2606                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _481094f-20260618 OPENFOAM=2606 version=2606
+Arch   : "LSB;label=32;scalar=64"
+Exec   : surfaceCheck geometry/ahmed-25.stl
+Date   : Nov 27 2026
+Time   : 20:38:19
+Host   : Adian
+PID    : 8887
+I/O    : uncollated
+Case   : /mnt/d/Fluid-dynamics/ahmed-body-openfoam
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+memory pool : not available
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+
+--> FOAM Warning : allowSystemOperations : Allowing user-supplied system call operations.
+                   This can be a security risk if running untrusted cases
+                   through e.g. 'coded' on-the-fly-compilation functionality.
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Reading surface from "geometry/ahmed-25.stl" ...
+
+Statistics:
+Triangles    : 99554 in 1 region(s)
+Vertices     : 49779
+Bounding Box : (-1.38778e-17 -0.1945 0.05) (1.044 0.1945 0.338)
+
+Index	Region	Size
+-----	------	----
+0	body	99554
+
+
+Surface has no illegal triangles.
+
+Triangle quality (equilateral=1, collapsed=0):
+    0 .. 0.05  : 0
+    0.05 .. 0.1  : 0
+    0.1 .. 0.15  : 0
+    0.15 .. 0.2  : 0
+    0.2 .. 0.25  : 0
+    0.25 .. 0.3  : 0
+    0.3 .. 0.35  : 0
+    0.35 .. 0.4  : 0
+    0.4 .. 0.45  : 0
+    0.45 .. 0.5  : 0
+    0.5 .. 0.55  : 0
+    0.55 .. 0.6  : 2.00896e-05
+    0.6 .. 0.65  : 2.00896e-05
+    0.65 .. 0.7  : 8.03584e-05
+    0.7 .. 0.75  : 0.000210941
+    0.75 .. 0.8  : 0.000381702
+    0.8 .. 0.85  : 0.00215963
+    0.85 .. 0.9  : 0.00772445
+    0.9 .. 0.95  : 0.0268196
+    0.95 .. 1  : 0.962583
+
+    min 0.591372 for triangle 52205
+    max 1 for triangle 90883
+
+Edges:
+    min 0.00374458 for edge 4990 points (0.000109833 -0.0991856 0.170455)(0.000327909 -0.102592 0.168915)
+    max 0.00847476 for edge 1796 points (0.0948056 -0.194365 0.245)(0.0897857 -0.193977 0.251817)
+
+Checking for points less than 1e-6 of bounding box ((1.044 0.389 0.288) metre) apart.
+Found 0 nearby points.
+
+Surface is closed. All edges connected to two faces.
+
+Number of unconnected parts : 1
+
+Number of zones (connected area with consistent normal) : 1
+
+
+End
+
