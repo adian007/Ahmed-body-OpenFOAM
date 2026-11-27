@@ -1,11 +1,20 @@
 # Ahmed body CFD in OpenFOAM
 
-This project compares the wakes of two rear slant angles using steady incompressible RANS. The study uses the OpenCFD build recorded in [the environment log](results/environment.log). The [input CSV](results/inputs.csv) records the geometry and flow conditions. Both parametric surfaces passed OpenFOAM's closure check.
+This study compares the wakes of the 25° and 35° Ahmed bodies using steady incompressible RANS with the k–ω SST turbulence model in OpenFOAM.
 
+[Read the PDF paper](docs/ahmed-body-paper.pdf) · [View the study data](results/study.csv)
 
-![Velocity-colored Q criterion isosurface from the completed coarse case](results/25-coarse/figures/q-criterion.png)
+![3D wake scatter plot comparing speed deficit for the 25° and 35° medium-grid cases](results/figures/wake-cloud-3d.png)
 
-*Coarse Ahmed wake. ParaView reflects the simulated half-model around its symmetry plane.*
+*The point clouds show how much the flow slows relative to the inlet. Both cases use the same axes and color scale.*
+
+## Main findings
+
+- The 35° case showed a broader low-speed wake in the final saved flow field.
+- At 25°, mean drag fell from 0.2873 on the coarse grid to 0.2764 on the fine grid. The estimated fine-grid convergence index was 2.4%.
+- The simulation predicted drag rising from 0.2808 to 0.2903 between the two medium meshes. Meile et al. measured a decrease from 0.299 to 0.279. [Wind-tunnel reference](https://www.akademiabaru.com/doc/CFDLV3_N1_P32_39.pdf)
+
+The [environment log](results/environment.log) records the OpenFOAM build, and the [input CSV](results/inputs.csv) records the geometry and flow conditions. Both parametric surfaces passed OpenFOAM's closure check.
 
 ## Results
 
@@ -18,11 +27,15 @@ This project compares the wakes of two rear slant angles using steady incompress
 
 The [study CSV](results/study.csv) includes force variability, mesh quality, y+, and differences from the experimental references.
 
-At matched medium resolution the simulation predicts an increase in drag with rear slant angle. The Reynolds-matched wind tunnel data show a decrease. The [report](docs/report.md) discusses the force oscillations, mesh sensitivity, and validation limits.
+The [report](docs/report.md) discusses the force oscillations, mesh sensitivity, and validation limits.
 
 ![Comparison of symmetry-plane velocity at matched medium resolution](results/figures/wake-comparison.png)
 
 [Drag history](results/figures/cd-history.png) · [Mesh convergence](results/figures/mesh-convergence.png) · [Orbit frames](results/25-coarse/figures/frames)
+
+![Velocity-colored Q criterion isosurface from the completed coarse case](results/25-coarse/figures/q-criterion.png)
+
+*Coarse Ahmed wake. ParaView reflects the simulated half-model around its symmetry plane.*
 
 ## Reproduce
 
