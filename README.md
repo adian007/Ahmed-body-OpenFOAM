@@ -72,3 +72,7 @@ Each image shows flow speed on cross-flow planes 80, 200, 450, and 750 mm downst
 pvbatch --force-offscreen-rendering scripts/render_heatmaps.py 25 cases/runs/25-medium/25-medium.foam results/figures/heatmap-3d-25.png
 pvbatch --force-offscreen-rendering scripts/render_heatmaps.py 35 cases/runs/35-medium/35-medium.foam results/figures/heatmap-3d-35.png
 ```
+
+### 3D wake point clouds
+
+[Point-cloud comparison](results/figures/wake-cloud-3d.png) uses the same sampling positions for the final fields of both medium cases. Points show where the flow is at least 2 m/s slower than the inlet. The color scale shows the speed deficit. The sampled half-domain is reflected across the centre plane.
