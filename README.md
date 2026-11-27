@@ -14,9 +14,15 @@ This project compares the wakes of two rear slant angles using steady incompress
 | 25 degrees | Coarse | 192,533 | 0.28733515 | 0.3252956 | Cd criterion met |
 | 25 degrees | Medium | 317,112 | 0.280797596 | 0.3131310182 | Cd criterion met |
 | 25 degrees | Fine | 567,609 | 0.2764171382 | 0.3143828804 | Cd criterion met |
-| 35 degrees | Medium | | | | In progress |
+| 35 degrees | Medium | 317,436 | 0.2902756648 | 0.037569360214874 | Cd criterion met |
 
 The [study CSV](results/study.csv) includes force variability, mesh quality, y+, and differences from the experimental references.
+
+At matched medium resolution the simulation predicts an increase in drag with rear slant angle. The Reynolds-matched wind tunnel data show a decrease. The [report](docs/report.md) discusses the force oscillations, mesh sensitivity, and validation limits.
+
+![Comparison of symmetry-plane velocity at matched medium resolution](results/figures/wake-comparison.png)
+
+[Drag history](results/figures/cd-history.png) · [Mesh convergence](results/figures/mesh-convergence.png) · [Orbit frames](results/25-coarse/figures/frames)
 
 ## Reproduce
 
@@ -24,7 +30,7 @@ Start the versioned environment from a WSL shell and change to this repository.
 
 ```bash
 openfoam2606
-cd /mnt/d/Fluid-dynamics/ahmed-body-openfoam
+cd /path/to/ahmed-body-openfoam
 bash scripts/check-environment.sh
 bash scripts/verify-motorbike.sh
 bash scripts/generate-geometry.sh
@@ -45,6 +51,8 @@ After a solved case reconstructs its latest fields, run:
 python3 scripts/summarize.py
 python3 scripts/plot.py
 pvbatch --force-offscreen-rendering scripts/render.py cases/runs/25-coarse/25-coarse.foam results/25-coarse/figures --frames 90
+pvbatch --force-offscreen-rendering scripts/render.py cases/runs/25-medium/25-medium.foam results/25-medium/figures
+pvbatch --force-offscreen-rendering scripts/render.py cases/runs/35-medium/35-medium.foam results/35-medium/figures
 pvbatch --force-offscreen-rendering scripts/render.py cases/runs/25-medium/25-medium.foam results/figures --compare cases/runs/35-medium/35-medium.foam
 ```
 

@@ -1,0 +1,1 @@
+[0m[33m(  20.395s) [pvbatch         ]      vtkPolyhedron.cxx:1822  WARN| A cell with a non-manifold triangulation has been encountered. This cell cannot be contoured.[0m
