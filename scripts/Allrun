@@ -7,6 +7,14 @@ stage=${3:-all}
 ranks=${RANKS:-6}
 iterations=${ITERATIONS:-2000}
 name="$angle-$level"
+case "$name" in
+    25-coarse|25-medium|25-fine|35-medium) ;;
+    *) echo "Unknown study case: $name" >&2; exit 2 ;;
+esac
+case "$stage" in
+    all|mesh|mesh-resume|solve) ;;
+    *) echo "Unknown stage: $stage" >&2; exit 2 ;;
+esac
 case_dir="$PWD/cases/runs/$name"
 output="$PWD/results/$name"
 mkdir -p "$output"
@@ -32,7 +40,7 @@ if [[ $stage == all || $stage == mesh || $stage == mesh-resume ]]; then
         cd "$case_dir"
         run surfaceFeatureExtract surfaceFeatureExtract
         run blockMesh blockMesh
-        run decomposePar decomposePar -no-fields
+        run decomposePar decomposePar -force -no-fields
         parallel snappyHexMesh -overwrite
         parallel checkMesh -constant
         grep -F 'Mesh OK' "$output/checkMesh.log"
@@ -42,7 +50,7 @@ if [[ $stage == all || $stage == solve ]]; then
     cd "$case_dir"
     grep -F 'Mesh OK' "$output/checkMesh.log"
     for processor in processor[0-9]*; do cp -a 0 "$processor/"; done
-    parallel potentialFoam -writephi
+    parallel potentialFoam -writephi -noFunctionObjects
     parallel simpleFoam
     grep -q '^End' "$output/simpleFoam.log"
     run reconstructParMesh reconstructParMesh -constant

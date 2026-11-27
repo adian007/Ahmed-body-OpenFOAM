@@ -5,6 +5,8 @@ from pathlib import Path
 
 import paraview.simple as pv
 
+pv._DisableFirstRenderCameraReset()
+
 
 def open_case(filename, regions):
     source = pv.OpenFOAMReader(FileName=str(filename.resolve()))
@@ -29,9 +31,9 @@ def configure(view, position, focus, up, scale):
 
 def color(source, view, array, limits, component=""):
     display = pv.Show(source, view)
-    pv.ColorBy(display, ("POINTS", array, component) if component else ("POINTS", array))
+    field = ("POINTS", array, component) if component else ("POINTS", array)
+    pv.ColorBy(display, field, separate=True)
     lookup = pv.GetColorTransferFunction(array, display, separate=True)
-    pv.ColorBy(display, ("POINTS", array, component) if component else ("POINTS", array), separate=True)
     lookup.RescaleTransferFunction(*limits)
     lookup.ApplyPreset("Cool to Warm (Extended)", True)
     display.SetScalarBarVisibility(view, True)
@@ -51,6 +53,16 @@ def plane(source, origin, normal):
     return cut
 
 
+def mirror(source):
+    reflected = pv.Reflect(Input=source)
+    reflected.PlaneMode = "Interactive"
+    reflected.ReflectionPlane.Origin = [0, 0, 0]
+    reflected.ReflectionPlane.Normal = [0, 1, 0]
+    reflected.CopyInput = 1
+    reflected.ReflectAllInputArrays = 1
+    return reflected
+
+
 def label(title, view):
     text = pv.Text()
     text.Text = title
@@ -63,7 +75,8 @@ def label(title, view):
 
 def render(case, out, q_value, frames):
     volume, time = open_case(case, ["internalMesh"])
-    wall, _ = open_case(case, ["patch/body"])
+    half_wall, _ = open_case(case, ["patch/body"])
+    wall = mirror(half_wall)
     view = pv.CreateView("RenderView")
     view.ViewTime = time
     wake_camera = ([3.2, 2.8, 1.8], [1.15, 0.13, 0.23], [0, 0, 1], 0.71)
@@ -91,6 +104,7 @@ def render(case, out, q_value, frames):
     stream.MaximumStreamlineLength = 4
     configure(view, *wake_camera)
     body()
+    stream = mirror(stream)
     color(stream, view, "U", (0, 55), "Magnitude")
     title = label("Streamlines", view)
     save("streamlines")
@@ -102,6 +116,7 @@ def render(case, out, q_value, frames):
     iso = pv.Contour(Input=grad)
     iso.ContourBy = ["POINTS", "Q Criterion"]
     iso.Isosurfaces = [q_value]
+    iso = mirror(iso)
     color(iso, view, "U", (0, 55), "Magnitude")
     title = label(f"Q = {q_value:g} s^-2", view)
     save("q-criterion")
@@ -135,8 +150,8 @@ def render(case, out, q_value, frames):
 
     for mm in (80, 200):
         x = 1.044 + mm / 1000
-        cut = plane(volume, [x, 0, 0], [1, 0, 0])
-        configure(view, [x + 6, 0.24, 0.30], [x, 0.24, 0.30], [0, 0, 1], 0.43)
+        cut = mirror(plane(volume, [x, 0, 0], [1, 0, 0]))
+        configure(view, [x + 6, 0, 0.30], [x, 0, 0.30], [0, 0, 1], 0.43)
         color(cut, view, "U", (0, 55), "Magnitude")
         title = label(f"{mm} mm downstream", view)
         save(f"cross-flow-{mm}mm")
