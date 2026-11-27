@@ -248,6 +248,22 @@ falls inside the target wall-function range of 30--100, although local
 values extend beyond both limits. These effects cannot be isolated with
 the present case matrix.
 
+Figure~\ref{fig:cloud} shows how the speed deficit extends through the
+wake volume. Each point samples the final medium-grid velocity field.
+Both cases use the same sample locations and color scale. Points are
+shown where \(U_\infty-\lVert\mathbf{U}\rVert\geq 2\ \mathrm{m\,s^{-1}}\).
+The simulated half-domain is mirrored across the symmetry plane.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/wake-cloud-3d.png}
+\caption{Three-dimensional point-cloud comparison of the \(25\degc\) and
+\(35\degc\) wakes. Color shows the local speed deficit relative to the
+\(40\ \mathrm{m\,s^{-1}}\) inlet. The axes give position relative to the
+body base, centre plane and ground.}
+\label{fig:cloud}
+\end{figure}
+
 \section{Conclusions and reproducibility}
 The four-case workflow produced meshes that passed checks, repeatable
 force histories, and distinct low-speed wake patterns for the two angles.
