@@ -12,8 +12,8 @@ This project compares the wakes of two rear slant angles using steady incompress
 | Rear slant | Mesh | Cells | Mean Cd | Mean Cl | Status |
 | --- | --- | ---: | ---: | ---: | --- |
 | 25 degrees | Coarse | 192,533 | 0.28733515 | 0.3252956 | Cd criterion met |
-| 25 degrees | Medium | | | | In progress |
-| 25 degrees | Fine | | | | Pending |
+| 25 degrees | Medium | 317,112 | 0.280797596 | 0.3131310182 | Cd criterion met |
+| 25 degrees | Fine | | | | In progress |
 | 35 degrees | Medium | | | | Pending |
 
 The [study CSV](results/study.csv) includes force variability, mesh quality, y+, and differences from the experimental references.

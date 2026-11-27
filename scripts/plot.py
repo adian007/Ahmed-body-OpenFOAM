@@ -1,5 +1,4 @@
 """Plot force histories and a spatial-resolution comparison with Matplotlib."""
-from pathlib import Path
 import csv
 
 import matplotlib.pyplot as plt
@@ -10,14 +9,21 @@ from summarize import MATRIX, RESULTS, read_coefficients
 def main():
     out = RESULTS / "figures"
     out.mkdir(exist_ok=True)
-    fig, ax = plt.subplots(layout="constrained")
+    fig, (history, tail) = plt.subplots(2, 1, figsize=(8, 7), layout="constrained")
     for angle, mesh in MATRIX:
         series = read_coefficients(RESULTS / f"{angle}-{mesh}" / "coefficients")
-        if series:
-            ax.plot([t for t, _ in series], [v[0] for _, v in series], label=f"{angle}° {mesh}")
-    if ax.lines:
-        ax.set(xlabel="SIMPLE iteration", ylabel="Drag coefficient")
-        ax.legend()
+        if not series:
+            continue
+        drag = [values[0] for _, values in series]
+        times = [time for time, _ in series]
+        history.plot(times, drag, label=f"{angle}° {mesh}")
+        tail.plot(times[-500:], drag[-500:])
+    if history.lines:
+        history.set(xlabel="SIMPLE iteration", ylabel="Drag coefficient", title="Full history")
+        tail.set(xlabel="SIMPLE iteration", ylabel="Drag coefficient", title="Final averaging window")
+        for axis in (history, tail):
+            axis.grid(alpha=0.22)
+        history.legend()
         fig.savefig(out / "cd-history.png", dpi=180)
     plt.close(fig)
 

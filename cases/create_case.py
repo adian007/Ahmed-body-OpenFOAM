@@ -5,7 +5,7 @@ import math
 import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
-SPACING = {"coarse": 0.060, "medium": 0.050, "fine": 0.043}
+SPACING = {"coarse": 0.060, "medium": 0.050, "fine": 0.040}
 LENGTH = 1.044
 VELOCITY = 40.0
 NU = 1.5e-5
@@ -129,7 +129,7 @@ stopAt endTime;
 endTime {iterations};
 deltaT 1;
 writeControl timeStep;
-writeInterval 250;
+writeInterval {250 if iterations % 250 == 0 else iterations};
 purgeWrite 2;
 writeFormat binary;
 runTimeModifiable true;
