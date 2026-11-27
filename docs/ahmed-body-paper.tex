@@ -1,0 +1,318 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,booktabs,graphicx,hyperref}
+\hypersetup{hidelinks}
+\graphicspath{{../results/}}
+\newcommand{\degc}{^{\circ}}
+\title{Steady RANS Simulation of the Ahmed Body at\\
+\(25\degc\) and \(35\degc\) Rear Slant Angles}
+\author{Adian Jaupi}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Three-dimensional incompressible flow over the Ahmed body was simulated at
+\(Re_L=2.784\times 10^6\) with OpenFOAM, the \(k\)--\(\omega\) SST closure,
+and wall functions. Three meshes were tested at \(25\degc\), with an additional
+\(35\degc\) case at medium resolution. Effective grid refinement reduced the
+\(25\degc\) mean drag coefficient from 0.28734 to 0.27642, giving an exploratory
+fine-grid convergence index of \(2.40\%\). The \(35\degc\) run gave a mean drag
+coefficient of 0.29028 and a mean lift coefficient of 0.03757. The respective
+\(25\degc\) fine and \(35\degc\) medium drag predictions differed from the
+Reynolds-matched measurements by \(-7.55\%\) and \(+4.04\%\). At matched
+resolution, however, simulated drag increased with slant angle while measured
+drag decreased. Final velocity fields show a broader low-speed wake at
+\(35\degc\). The combined results demonstrate qualitative wake sensitivity and
+show where quantitative agreement breaks down.
+\end{abstract}
+
+\section{Introduction}
+The Ahmed body isolates the influence of rear-end shape on ground-vehicle
+aerodynamics \cite{ahmed}. Around the critical rear slant angle of
+\(30\degc\), the wake changes between regimes with different separation
+and longitudinal vortex structures. This makes force coefficients and near-wake
+fields sensitive to geometry, turbulence modeling and numerical resolution.
+The present study tests whether steady RANS resolves the difference between
+\(25\degc\) and \(35\degc\), using the Reynolds-matched wind-tunnel forces of
+Meile et al.\ \cite{meile} and a three-grid drag study at \(25\degc\).
+
+\section{Methods}
+\subsection{Geometry, domain, and inlet}
+The body length, width and height are \(1.044\), \(0.389\) and \(0.288\) m.
+The front-face edges have a nominal radius of \(0.100\) m. The ground
+clearance is \(0.050\) m and the length measured along the rear slant is
+\(0.222\) m. The support stilts are omitted. The Python geometry script uses
+the Gmsh OpenCASCADE kernel to round the nose and subtract the rear wedge.
+Both exported surfaces passed the OpenFOAM closure check. The \(x\)-axis
+points downstream, with \(x=0\) at the nose, \(y=0\) at the symmetry plane
+and \(z=0\) at the ground.
+
+The inlet is \(2L\) upstream of the nose and the outlet is \(5L\) downstream
+of the base. The half-domain is \(0.935\) m wide and \(1.4\) m high. The
+inlet velocity is \(U_\infty=40\ \mathrm{m\,s^{-1}}\) and the kinematic
+viscosity is \(\nu=1.5\times10^{-5}\ \mathrm{m^2\,s^{-1}}\), giving
+\(Re_L=U_\infty L/\nu\). The outlet fixes gauge pressure and uses an
+inlet--outlet velocity condition. The body and stationary ground impose no
+slip, the top and side impose slip, and the centre plane imposes symmetry.
+
+The inlet turbulence intensity is \(I=0.003\) and the nominal viscosity
+ratio is \(R=\nu_t/\nu=10\). Assuming isotropic inlet fluctuations and using
+\(\nu_t=k/\omega\) to set the inlet values gives
+\begin{equation}
+ k=\tfrac32(U_\infty I)^2=0.0216\ \mathrm{m^2\,s^{-2}},
+ \qquad
+ \omega=\frac{k}{R\nu}=144\ \mathrm{s^{-1}}.
+\end{equation}
+The local SST viscosity limiter can change the modeled eddy viscosity
+downstream of the inlet.
+
+\subsection{Mesh and discretization}
+The simulations used OpenCFD OpenFOAM v2606 RC2 on Ubuntu under WSL2.
+The installed \texttt{motorBike} tutorial supplied the numerical template
+and completed its solver and reconstruction steps. Its stock mesh reported
+skewness warnings. Each Ahmed mesh was independently required to pass
+\texttt{checkMesh} before initialization.
+
+A nearly cubic background grid from \texttt{blockMesh} uses nominal cell
+spacings of 60, 50 and 40 mm. The \texttt{snappyHexMesh} refinement boxes
+increase resolution around the body, rear slant and wake, with the wake box
+extending two body lengths behind the base. The body and sharp features
+use the finest local refinement level. Three prism layers were requested on
+the body, starting at 1 mm nominal thickness with an expansion ratio of
+1.25. Table~\ref{tab:mesh} gives measured mesh quality and final body
+\(y^+\). Layer coverage ranges from \(93.7\%\) to \(96.0\%\). The meshes were
+sized for the available WSL memory.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Mesh quality and final body-wall \(y^+\). All four meshes passed
+\texttt{checkMesh}.}
+\label{tab:mesh}
+\begin{tabular}{llrrrrrr}
+\toprule
+Slant & Grid & Cells & Max. non-orth. & Max. skew & \(y^+_{\min}\) &
+\(y^+_{\mathrm{mean}}\) & \(y^+_{\max}\)\\
+\midrule
+\(25\degc\) & Coarse & 192,533 & \(57.02\degc\) & 2.697 & 4.73 & 60.00 & 178.30\\
+\(25\degc\) & Medium & 317,112 & \(50.66\degc\) & 0.690 & 2.95 & 59.23 & 178.01\\
+\(25\degc\) & Fine   & 567,609 & \(61.51\degc\) & 3.229 & 4.45 & 59.13 & 365.73\\
+\(35\degc\) & Medium & 317,436 & \(50.66\degc\) & 1.168 & 2.95 & 58.10 & 186.12\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The cases were decomposed by Scotch over six MPI ranks and initialized
+with \texttt{potentialFoam}. The steady incompressible \texttt{simpleFoam}
+solver used consistent SIMPLE coupling, corrected diffusion, bounded
+linear-upwind velocity advection, and bounded upwind advection of
+\(k\) and \(\omega\). The body and floor used SST wall functions.
+
+\subsection{Forces and convergence}
+The \texttt{forceCoeffs} function object logged body forces every iteration.
+Drag is along \(+x\), lift along \(+z\), and the half-body area is
+\(A_{\rm ref}=0.056\ \mathrm{m^2}\). The reference length is \(L\) and the
+incompressible force normalization uses a reference density of one.
+With \(q_\infty=\rho U_\infty^2/2\),
+\begin{equation}
+ C_D=\frac{F_x}{q_\infty A_{\rm ref}},\qquad
+ C_L=\frac{F_z}{q_\infty A_{\rm ref}}.
+\end{equation}
+Each case ran for 1,500 SIMPLE iterations. The reported mean and sample
+standard deviation use the final 500 samples. The drag criterion compares
+the means of the final and preceding 500-iteration windows:
+\begin{equation}
+ \delta_D=100
+ \left|\frac{\overline C_{D,\mathrm{last}}-\overline C_{D,\mathrm{prev}}}
+ {\overline C_{D,\mathrm{prev}}}\right|<1\%.
+\end{equation}
+SIMPLE iteration number is a numerical index, so the observed force
+oscillations cannot establish a physical shedding frequency.
+
+\section{Results}
+\subsection{Forces and experimental comparison}
+\begin{table}[htbp]
+\centering\small
+\caption{Final-window mean and sample standard deviation of the body
+coefficients. Drift is the relative change in drag between averaging windows.}
+\label{tab:forces}
+\begin{tabular}{llrrrrr}
+\toprule
+Slant & Grid & \(\overline C_D\) & \(s(C_D)\) &
+\(\overline C_L\) & \(s(C_L)\) & Drift (\%)\\
+\midrule
+\(25\degc\) & Coarse & 0.287335 & \(5.01\times10^{-8}\) & 0.325296 & 0 & \(1.60\times10^{-6}\)\\
+\(25\degc\) & Medium & 0.280798 & \(1.84\times10^{-7}\) & 0.313131 & \(6.93\times10^{-7}\) & \(3.93\times10^{-5}\)\\
+\(25\degc\) & Fine & 0.276417 & 0.000654 & 0.314383 & 0.004348 & 0.007996\\
+\(35\degc\) & Medium & 0.290276 & 0.007316 & 0.037569 & 0.029502 & 0.051483\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All four cases met the window-drift criterion (Table~\ref{tab:forces}).
+The zero coarse lift deviation is at the precision of the stored force
+history. Oscillations persist on the fine \(25\degc\) grid and are more
+pronounced at \(35\degc\). The latter case therefore warrants interpreting
+the window average separately from any individual saved flow field.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Signed percentage differences from the experimental benchmarks.
+The original Ahmed drag value is the study's supplied comparison at a
+different Reynolds number. The Reynolds-matched values are from
+Meile et al.\ \cite[Fig.~4]{meile}.}
+\label{tab:validation}
+\begin{tabular}{llrrr}
+\toprule
+Slant & Grid & Ahmed \(C_D\) & Meile \(C_D\) & Meile \(C_L\)\\
+\midrule
+\(25\degc\) & Coarse & \(+0.82\%\) & \(-3.90\%\) & \(-5.71\%\)\\
+\(25\degc\) & Medium & \(-1.47\%\) & \(-6.09\%\) & \(-9.24\%\)\\
+\(25\degc\) & Fine & \(-3.01\%\) & \(-7.55\%\) & \(-8.87\%\)\\
+\(35\degc\) & Medium & \textemdash & \(+4.04\%\) & \(+839.23\%\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Meile measured \((C_D,C_L)=(0.299,0.345)\) at \(25\degc\) and
+\((0.279,0.004)\) at \(35\degc\) \cite{meile}. The \(35\degc\) absolute
+lift error is \(+0.03357\), which is more informative than the percentage
+error because the measured lift is near zero. The original Ahmed drag
+comparison uses \(C_D=0.285\) at \(Re_L=4.29\times10^6\) \cite{ahmed}.
+Meile's reproduction of the earlier series labels a slightly different
+earlier-data point in its Reynolds-number plot \cite[Fig.~3]{meile}.
+Table~\ref{tab:validation} retains the study's supplied Ahmed benchmark.
+
+\subsection{Grid sensitivity at \(25\degc\)}
+Drag decreases monotonically from coarse to fine. The medium-to-fine
+change is \(-0.00438046\). With characteristic grid spacing
+\(h\propto N^{-1/3}\), the fine-to-medium and medium-to-coarse refinement
+ratios \(h_m/h_f\) and \(h_c/h_m\) are 1.214 and 1.181. Fitting
+\(C_D(h)=C_{D,0}+a h^p\) gives \(p=3.10\), an extrapolated
+\(C_{D,0}=0.27111\), and the fine-grid convergence index \cite{celik}
+\begin{equation}
+ \mathrm{GCI}_{f}=1.25\,\frac{|C_{D,m}-C_{D,f}|}
+ {|C_{D,f}|\big[(h_m/h_f)^p-1\big]}\,100\%=2.40\%.
+\end{equation}
+The estimate is exploratory because the refinement ratios are modest,
+the meshes are locally refined, and the prism-layer thickness stays fixed.
+Lift does not vary monotonically across the three grids, and the larger
+angle was tested at only one resolution.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.53\textwidth]{figures/mesh-convergence.png}
+\caption{Mean \(25\degc\) drag at the three effective mesh spacings.}
+\label{fig:grid}
+\end{figure}
+
+\section{Wake structure and interpretation}
+Figure~\ref{fig:wake} shows the medium-grid final checkpoints on a common
+velocity scale. The steeper slant has a thicker low-speed region over the
+slant and a broader near wake, consistent with stronger separation.
+Velocity magnitude alone cannot show reversed flow or pinpoint reattachment.
+The \(Q\)-criterion isosurface in Figure~\ref{fig:q} highlights
+rotation-dominated wake structures near the rear side edges, with
+\(Q=\tfrac12(\|\boldsymbol{\Omega}\|^2-\|\mathbf{S}\|^2)\), where
+\(\mathbf{S}\) and \(\boldsymbol{\Omega}\) are the symmetric and antisymmetric
+parts of the velocity gradient. The mirror reflection in the rendering
+represents the imposed symmetry. ParaView skipped individual cells when
+contouring some polyhedra, as documented in the rendering logs.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\textwidth]{figures/wake-comparison.png}
+\caption{Symmetry-plane speed for the two medium cases using the same
+color scale. Flow is from left to right.}
+\label{fig:wake}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.83\textwidth]{25-coarse/figures/q-criterion.png}
+\caption{\(Q=2500\ \mathrm{s^{-2}}\) isosurface for the \(25\degc\) coarse
+case, colored by speed. The displayed field is reflected across the
+symmetry plane.}
+\label{fig:q}
+\end{figure}
+
+The matched-resolution drag trend disagrees with the experiment.
+Computed drag rises from 0.28080 to 0.29028 as the slant steepens, whereas
+the measured value falls from 0.299 to 0.279. A small drag error in an
+individual case can coexist with an incorrect response to the geometry
+change. The half-domain excludes asymmetric wake motion, and steady SST
+may misrepresent separation, reattachment and pressure recovery near the
+critical angle \cite{serre}. The floor boundary-layer development and
+tunnel configuration also differ from the experiment. Mean body \(y^+\)
+falls inside the target wall-function range of 30--100, although local
+values extend beyond both limits. These effects cannot be isolated with
+the present case matrix.
+
+\section{Conclusions and reproducibility}
+The four-case workflow produced meshes that passed checks, repeatable
+force histories, and distinct low-speed wake patterns for the two angles.
+The \(25\degc\) grid study shows a measurable drag dependence on resolution.
+The simulations capture part of the qualitative wake change, but the
+incorrect drag trend and the \(35\degc\) lift discrepancy limit quantitative
+validation.
+
+The repository includes the geometry generator, the solver template,
+the mesh and force logs, and the CSV tables used in this article. The
+ParaView scripts generate streamlines, \(Q\) isosurfaces, pressure, symmetry
+and cross-flow views, plus a rotating-camera sequence. The pressure
+coefficient is \(C_p=2p/U_\infty^2\) for OpenFOAM's kinematic gauge
+pressure \(p\). The cross-flow planes are 80 and 200 mm downstream of the
+base. The convergence-history and mesh-sensitivity plots are generated
+from the stored data. See the repository README for the commands and the
+dictionary notes for numerical settings.
+
+\begin{thebibliography}{9}
+\bibitem{ahmed} S. R. Ahmed, G. Ramm, and G. Faltin.
+Some salient features of the time-averaged ground vehicle wake.
+SAE Technical Paper 840300, 1984.
+\href{https://doi.org/10.4271/840300}{doi:10.4271/840300}.
+\bibitem{meile} W. Meile, G. Brenn, A. Reppenhagen, B. Lechner, and A. Fuchs.
+Experiments and numerical simulations on the aerodynamics of the Ahmed body.
+\emph{CFD Letters}, 3(1):32--39, 2011.
+\href{https://www.akademiabaru.com/doc/CFDLV3_N1_P32_39.pdf}{Publisher PDF}.
+\bibitem{celik} I. B. Celik et al.
+Procedure for estimation and reporting of uncertainty due to discretization in CFD applications.
+\emph{Journal of Fluids Engineering}, 130(7):078001, 2008.
+\href{https://doi.org/10.1115/1.2960953}{doi:10.1115/1.2960953}.
+\bibitem{serre} E. Serre et al.
+On simulating the turbulent flow around the Ahmed body: a French--German
+collaborative evaluation of LES and DES.
+\emph{Computers \& Fluids}, 78:10--23, 2013.
+\href{https://www.sciencedirect.com/science/article/pii/S0167610511001885}{Publisher page}.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{Additional diagnostics}
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.49\textwidth]{figures/cd-history.png}
+\caption{Drag histories for all four cases, with an enlarged view of the
+final averaging window.}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.44\textwidth]{25-medium/figures/streamlines.png}\hfill
+\includegraphics[width=.44\textwidth]{25-medium/figures/pressure.png}
+\caption{Medium \(25\degc\) case. Left, streamlines colored by speed.
+Right, surface pressure coefficient.}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.44\textwidth]{35-medium/figures/cross-flow-80mm.png}\hfill
+\includegraphics[width=.44\textwidth]{35-medium/figures/cross-flow-200mm.png}\\[3pt]
+\includegraphics[width=.44\textwidth]{35-medium/figures/symmetry-mesh.png}\hfill
+\includegraphics[width=.44\textwidth]{35-medium/figures/q-criterion.png}
+\caption{Medium \(35\degc\) case. Top, cross-flow speed at 80 and 200 mm
+downstream of the base. Bottom, symmetry-plane mesh overlay and
+velocity-colored \(Q\)-criterion isosurface.}
+\end{figure}
+\clearpage
+\end{document}
