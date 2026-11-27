@@ -1,4 +1,4 @@
 angle,reference,reynolds_number,Cd,Cl,source,status
 25,Ahmed et al. 1984,4290000,0.285,,https://doi.org/10.4271/840300,user-supplied reference
-25,Meile et al. 2011,2784000,0.299,0.345,https://www.akademiabaru.com/doc/CFDLV3_N1_P32_39.pdf,user-supplied reference
-35,Meile et al. 2011,2784000,,,https://www.akademiabaru.com/doc/CFDLV3_N1_P32_39.pdf,TODO verify experimental values in Figure 4b
+25,Meile et al. 2011,2784000,0.299,0.345,https://www.akademiabaru.com/doc/CFDLV3_N1_P32_39.pdf,verified Figure 4a experiment labels
+35,Meile et al. 2011,2784000,0.279,0.004,https://www.akademiabaru.com/doc/CFDLV3_N1_P32_39.pdf,verified Figure 4b experiment labels

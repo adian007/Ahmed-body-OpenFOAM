@@ -10,6 +10,8 @@ The [study table](../results/study.md) records the cases actually run. The accom
 
 ## Validation and limitations
 
-The [reference CSV](../results/references.csv) records the experimental values and Reynolds numbers used for comparison. The original Ahmed value has a different Reynolds number from this simulation. The later Meile data are closer in Reynolds number, but their wind tunnel and floor boundary-layer development differ from this domain. Figure 4b in Meile et al. is the primary source for the higher angle. Its experimental coefficient remains a TODO until verified.
+The [reference CSV](../results/references.csv) records the experimental values and Reynolds numbers used for comparison. The original Ahmed value has a different Reynolds number from this simulation. The later Meile data are closer in Reynolds number, but their wind tunnel and floor boundary-layer development differ from this domain. The higher-angle coefficients were read from the experimental bars in Meile et al. Figure 4b. Its lift is near zero, so percentage differences in lift can be large even for a small absolute difference.
 
 Steady RANS may misrepresent partial separation and reattachment on the shallower slant, which can shift the predicted surface pressures, vortex strength, and drag. The enforced symmetry also excludes asymmetric wake modes. Evaluate these limitations alongside measured mesh sensitivity and force drift before attributing any discrepancy to the turbulence model.
+
+The explicitly requested original Ahmed drag benchmark is recorded as supplied. Meile et al. reproduce a slightly different original-data value in Figure 3. The Reynolds-matched comparison uses the printed experimental labels in Figure 4.
