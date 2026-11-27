@@ -87,5 +87,14 @@ if __name__ == "__main__":
     parser.add_argument("case_25", type=Path)
     parser.add_argument("case_35", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--export-samples", action="store_true", help="Write samples to an NPZ file")
     args = parser.parse_args()
-    plot((args.case_25, args.case_35), args.output)
+    cases = (args.case_25, args.case_35)
+    if args.export_samples:
+        arrays = {}
+        for angle, case in zip((25, 35), cases):
+            arrays[f"xyz_{angle}"], arrays[f"deficit_{angle}"] = wake_points(case)
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(args.output, **arrays)
+    else:
+        plot(cases, args.output)

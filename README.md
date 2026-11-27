@@ -2,6 +2,8 @@
 
 This study compares the wakes of the 25° and 35° Ahmed bodies using steady incompressible RANS with the k–ω SST turbulence model in OpenFOAM.
 
+[**Rotate and zoom the interactive 3D wake plot**](https://htmlpreview.github.io/?https://raw.githubusercontent.com/adian007/Ahmed-body-OpenFOAM/main/docs/interactive-wake.html) · [Download the standalone HTML](docs/interactive-wake.html)
+
 [Read the PDF paper](docs/ahmed-body-paper.pdf) · [View the study data](results/study.csv)
 
 ![3D wake scatter plot comparing speed deficit for the 25° and 35° medium-grid cases](results/figures/wake-cloud-3d.png)
