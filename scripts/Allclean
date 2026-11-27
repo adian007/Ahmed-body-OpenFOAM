@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+angle=${1:?Specify 25 or 35}
+level=${2:?Specify coarse, medium, or fine}
+case "$angle-$level" in
+    25-coarse|25-medium|25-fine|35-medium) ;;
+    *) echo "Unknown study case: $angle-$level" >&2; exit 2 ;;
+esac
+case_dir="cases/runs/$angle-$level"
+if [[ -d $case_dir ]]; then rm -r -- "$case_dir"; fi

@@ -1,0 +1,2 @@
+angle_1_deg,angle_2_deg,length_m,width_m,height_m,clearance_m,nose_radius_m,slant_length_m,inlet_velocity_m_s,nu_m2_s,Re_L,turbulence_intensity,viscosity_ratio,k_m2_s2,omega_s_inverse,half_area_m2
+25,35,1.044,0.389,0.288,0.050,0.100,0.222,40,1.5e-5,2784000,0.003,10,0.0216,144,0.056

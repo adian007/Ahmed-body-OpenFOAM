@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+angle=${1:?Specify the rear slant angle}
+level=${2:?Specify coarse, medium, or fine}
+stage=${3:-all}
+ranks=${RANKS:-6}
+iterations=${ITERATIONS:-2000}
+name="$angle-$level"
+case_dir="$PWD/cases/runs/$name"
+output="$PWD/results/$name"
+mkdir -p "$output"
+
+run() {
+    local name=$1
+    shift
+    echo "Running $name for $angle-$level"
+    if ! "$@" > "$output/$name.log" 2>&1; then
+        tail -50 "$output/$name.log" >&2
+        return 1
+    fi
+}
+parallel() {
+    local command=$1
+    shift
+    run "$command" mpirun -np "$ranks" "$command" -parallel "$@"
+}
+
+if [[ $stage == all || $stage == mesh || $stage == mesh-resume ]]; then
+    if [[ $stage != mesh-resume ]]; then python3 cases/create_case.py "$angle" "$level" --ranks "$ranks" --iterations "$iterations"; fi
+    (
+        cd "$case_dir"
+        run surfaceFeatureExtract surfaceFeatureExtract
+        run blockMesh blockMesh
+        run decomposePar decomposePar -no-fields
+        parallel snappyHexMesh -overwrite
+        parallel checkMesh -constant
+        grep -F 'Mesh OK' "$output/checkMesh.log"
+    )
+fi
+if [[ $stage == all || $stage == solve ]]; then
+    cd "$case_dir"
+    grep -F 'Mesh OK' "$output/checkMesh.log"
+    for processor in processor[0-9]*; do cp -a 0 "$processor/"; done
+    parallel potentialFoam -writephi
+    parallel simpleFoam
+    grep -q '^End' "$output/simpleFoam.log"
+    run reconstructParMesh reconstructParMesh -constant
+    run reconstructPar reconstructPar -latestTime
+    cp -a postProcessing/coefficients "$output/"
+    cp -a postProcessing/wallYPlus "$output/"
+    touch "$name.foam"
+fi
