@@ -61,3 +61,14 @@ Matplotlib is required for the plots. Run ParaView in an environment with workin
 ```bash
 ffmpeg -framerate 30 -i results/25-coarse/figures/frames/%04d.png -c:v libx264 -pix_fmt yuv420p results/25-coarse/figures/orbit.mp4
 ```
+
+## 3D wake heatmaps
+
+[25-degree case](results/figures/heatmap-3d-25.png) · [35-degree case](results/figures/heatmap-3d-35.png)
+
+Each image shows flow speed on cross-flow planes 80, 200, 450, and 750 mm downstream of the body base. Both medium cases use the same camera and 0–55 m/s color scale. After reconstruction, run the heatmap script with pvbatch:
+
+```bash
+pvbatch --force-offscreen-rendering scripts/render_heatmaps.py 25 cases/runs/25-medium/25-medium.foam results/figures/heatmap-3d-25.png
+pvbatch --force-offscreen-rendering scripts/render_heatmaps.py 35 cases/runs/35-medium/35-medium.foam results/figures/heatmap-3d-35.png
+```
