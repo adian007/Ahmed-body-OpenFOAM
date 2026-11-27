@@ -1,0 +1,12 @@
+Running surfaceFeatureExtract on /tmp/ahmed-motorbike.K0olLvwb
+Running blockMesh on /tmp/ahmed-motorbike.K0olLvwb
+Running decomposePar on /tmp/ahmed-motorbike.K0olLvwb
+Running snappyHexMesh (6 processes) on /tmp/ahmed-motorbike.K0olLvwb 
+Running topoSet (6 processes) on /tmp/ahmed-motorbike.K0olLvwb 
+Restore 0/ from 0.orig/  [processor dirs]
+Running patchSummary (6 processes) on /tmp/ahmed-motorbike.K0olLvwb 
+Running potentialFoam (6 processes) on /tmp/ahmed-motorbike.K0olLvwb 
+Running checkMesh (6 processes) on /tmp/ahmed-motorbike.K0olLvwb 
+Running simpleFoam (6 processes) on /tmp/ahmed-motorbike.K0olLvwb 
+Running reconstructParMesh on /tmp/ahmed-motorbike.K0olLvwb
+Running reconstructPar on /tmp/ahmed-motorbike.K0olLvwb

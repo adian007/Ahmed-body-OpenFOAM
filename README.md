@@ -19,7 +19,7 @@ bash scripts/Allrun 35 medium
 python3 scripts/summarize.py
 ```
 
-Run each case in sequence to limit RAM use. The optional third argument to Allrun is mesh or solve to run those stages separately. RANKS and ITERATIONS override the defaults when constructing a new case. Generated case directories are excluded from Git. The [study table](results/study.md) and [CSV](results/study.csv) retain separate statuses for pending cases, mesh checks, and the drag convergence criterion. Experimental benchmarks are tracked in [references.csv](results/references.csv).
+Run each case in sequence to limit RAM use. The optional third argument to Allrun is mesh or solve to run those stages separately. Use post to retry field reconstruction after a completed solve. RANKS and ITERATIONS override the defaults when constructing a new case. Generated case directories are excluded from Git. The [study table](results/study.md) and [CSV](results/study.csv) retain separate statuses for pending cases, mesh checks, and the drag convergence criterion. Experimental benchmarks are tracked in [references.csv](results/references.csv).
 
 ## Post-processing
 

@@ -12,7 +12,7 @@ case "$name" in
     *) echo "Unknown study case: $name" >&2; exit 2 ;;
 esac
 case "$stage" in
-    all|mesh|mesh-resume|solve) ;;
+    all|mesh|mesh-resume|solve|post) ;;
     *) echo "Unknown stage: $stage" >&2; exit 2 ;;
 esac
 case_dir="$PWD/cases/runs/$name"
@@ -52,10 +52,13 @@ if [[ $stage == all || $stage == solve ]]; then
     for processor in processor[0-9]*; do cp -a 0 "$processor/"; done
     parallel potentialFoam -writephi -noFunctionObjects
     parallel simpleFoam
+fi
+if [[ $stage == all || $stage == solve || $stage == post ]]; then
+    cd "$case_dir"
     grep -q '^End' "$output/simpleFoam.log"
-    run reconstructParMesh reconstructParMesh -constant
-    run reconstructPar reconstructPar -latestTime
     cp -a postProcessing/coefficients "$output/"
     cp -a postProcessing/wallYPlus "$output/"
+    run reconstructParMesh reconstructParMesh -constant
+    run reconstructPar reconstructPar -latestTime
     touch "$name.foam"
 fi
