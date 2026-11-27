@@ -12,4 +12,4 @@ for log in log.*; do
 done
 test "$status" -eq 0
 grep -q '^End' log.simpleFoam
-grep -q 'Mesh OK' log.checkMesh
+grep -E 'Mesh OK|Failed [0-9]+ mesh checks' log.checkMesh

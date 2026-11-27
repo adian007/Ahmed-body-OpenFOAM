@@ -1,0 +1,39 @@
+# Ahmed body CFD in OpenFOAM
+
+This project compares the wakes of two rear slant angles using steady incompressible RANS. The study uses the OpenCFD build recorded in [the environment log](results/environment.log). The [input CSV](results/inputs.csv) records the geometry and flow conditions. Both parametric surfaces passed OpenFOAM's closure check.
+
+## Reproduce
+
+Start the versioned environment from a WSL shell and change to this repository.
+
+```bash
+openfoam2606
+cd /mnt/d/Fluid-dynamics/ahmed-body-openfoam
+bash scripts/check-environment.sh
+bash scripts/verify-motorbike.sh
+bash scripts/generate-geometry.sh
+bash scripts/Allrun 25 coarse
+bash scripts/Allrun 25 medium
+bash scripts/Allrun 25 fine
+bash scripts/Allrun 35 medium
+python3 scripts/summarize.py
+```
+
+Run each case in sequence to limit RAM use. The optional third argument to Allrun is mesh or solve to run those stages separately. RANKS and ITERATIONS override the defaults when constructing a new case. Generated case directories are excluded from Git. The [study table](results/study.md) and [CSV](results/study.csv) retain separate statuses for pending cases, mesh checks, and the drag convergence criterion. Experimental benchmarks are tracked in [references.csv](results/references.csv).
+
+## Post-processing
+
+After a solved case reconstructs its latest fields, run:
+
+```bash
+python3 scripts/summarize.py
+python3 scripts/plot.py
+pvbatch --force-offscreen-rendering scripts/render.py cases/runs/25-coarse/25-coarse.foam results/25-coarse/figures --frames 90
+pvbatch --force-offscreen-rendering scripts/render.py cases/runs/25-medium/25-medium.foam results/figures --compare cases/runs/35-medium/35-medium.foam
+```
+
+Matplotlib is required for the plots. Run ParaView in an environment with working offscreen OpenGL, or open the matching case with ParaView's pvpython from a desktop session. If ffmpeg is available, encode the render frames with:
+
+```bash
+ffmpeg -framerate 30 -i results/25-coarse/figures/frames/%04d.png -c:v libx264 -pix_fmt yuv420p results/25-coarse/figures/orbit.mp4
+```

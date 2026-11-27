@@ -1,0 +1,5 @@
+angle,mesh,status,cells,max_nonorthogonality,max_skewness,yplus_min,yplus_max,yplus_mean,iterations,Cd,Cd_std,Cl,Cl_std,Cd_window_change_percent,Cd_difference_Ahmed_percent,Cd_difference_Meile_percent,Cl_difference_Meile_percent
+25,coarse,pending,,,,,,,,,,,,,,,
+25,medium,pending,,,,,,,,,,,,,,,
+25,fine,pending,,,,,,,,,,,,,,,
+35,medium,pending,,,,,,,,,,,,,,,
