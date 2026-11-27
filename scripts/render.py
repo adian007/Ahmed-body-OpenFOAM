@@ -24,6 +24,7 @@ def configure(view, position, focus, up, scale):
     view.CameraViewUp = up
     view.CameraParallelProjection = 1
     view.CameraParallelScale = scale
+    view.GetActiveCamera().SetClippingRange(0.01, 100)
     view.Background = [0.96, 0.97, 0.99]
     view.UseColorPaletteForBackground = 0
     view.OrientationAxesVisibility = 0
@@ -40,6 +41,14 @@ def color(source, view, array, limits, component=""):
     bar = pv.GetScalarBar(lookup, view)
     bar.Title = "Speed (m/s)" if array == "U" else array
     bar.ComponentTitle = ""
+    bar.Orientation = "Horizontal"
+    bar.WindowLocation = "Lower Right Corner"
+    bar.ScalarBarLength = 0.24
+    bar.TitleFontSize = 17
+    bar.LabelFontSize = 15
+    bar.AutomaticLabelFormat = 0
+    bar.LabelFormat = "%.0f" if array == "U" else "%.2f"
+    bar.RangeLabelFormat = bar.LabelFormat
     if hasattr(bar, "TitleColor"):
         bar.TitleColor = bar.LabelColor = [0.1, 0.15, 0.22]
     return display
@@ -69,7 +78,7 @@ def label(title, view):
     display = pv.Show(text, view)
     display.WindowLocation = "Upper Left Corner"
     display.Color = [0.1, 0.15, 0.22]
-    display.FontSize = 20
+    display.FontSize = 25
     return text
 
 
@@ -78,6 +87,7 @@ def render(case, out, q_value, frames):
     half_wall, _ = open_case(case, ["patch/body"])
     wall = mirror(half_wall)
     view = pv.CreateView("RenderView")
+    view.ViewSize = [1920, 1080]
     view.ViewTime = time
     wake_camera = ([3.2, 2.8, 1.8], [1.15, 0.13, 0.23], [0, 0, 1], 0.71)
 
@@ -92,16 +102,16 @@ def render(case, out, q_value, frames):
     def clear(*sources):
         for source in sources:
             display = pv.GetDisplayProperties(source, view)
-            if display is not None:
+            if getattr(display, "LookupTable", None) is not None:
                 display.SetScalarBarVisibility(view, False)
             pv.Hide(source, view)
 
     stream = pv.StreamTracer(Input=volume, SeedType="Line")
     stream.SeedType.Point1 = [-0.45, 0.015, 0.055]
     stream.SeedType.Point2 = [-0.45, 0.39, 0.45]
-    stream.SeedType.Resolution = 60
+    stream.SeedType.Resolution = 28
     stream.Vectors = ["POINTS", "U"]
-    stream.MaximumStreamlineLength = 4
+    stream.MaximumStreamlineLength = 2.9
     configure(view, *wake_camera)
     body()
     stream = mirror(stream)
@@ -130,14 +140,19 @@ def render(case, out, q_value, frames):
             pv.SaveScreenshot(str(animation / f"{i:04d}.png"), view, ImageResolution=[1920, 1080])
     clear(iso, title, wall)
 
-    cp = pv.Calculator(Input=wall)
+    cp = pv.Calculator(Input=pv.MergeBlocks(Input=wall))
     cp.ResultArrayName = "Cp"
+    cp.AttributeType = "Cell Data"
     cp.Function = "p / 800"
-    configure(view, *wake_camera)
-    color(cp, view, "Cp", (-1.2, 1))
+    point_cp = pv.CellDatatoPointData(Input=cp)
+    point_cp.UpdatePipeline(time)
+    configure(view, [3.2, 2.8, 1.8], [0.53, 0, 0.20], [0, 0, 1], 0.42)
+    pressure_display = color(point_cp, view, "Cp", (-2, 1.05))
+    pressure_display.Ambient = 0.8
+    pressure_display.Diffuse = 0.2
     title = label("Surface pressure coefficient", view)
     save("pressure")
-    clear(cp, title)
+    clear(point_cp, title)
 
     center = plane(volume, [0, 1e-7, 0], [0, 1, 0])
     configure(view, [1.0, -6, 0.42], [1.0, 0, 0.42], [0, 0, 1], 0.82)
@@ -170,6 +185,7 @@ def compare(first, second, out):
         configure(view, [1.37, -6, 0.32], [1.37, 0, 0.32], [0, 0, 1], 1.0)
         color(cut, view, "U", (0, 55), "Magnitude")
         label(f"{angle} degree rear slant", view)
+    layout.SetSize(1920, 1080)
     pv.SaveScreenshot(str(out / "wake-comparison.png"), layout, ImageResolution=[1920, 1080])
 
 

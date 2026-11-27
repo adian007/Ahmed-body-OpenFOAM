@@ -77,6 +77,52 @@ def summarize(angle, mesh, references):
     return row
 
 
+def mesh_uncertainty(rows):
+    """Fit a one-term Richardson model to three monotonic, converged means."""
+    runs = [row for row in rows if row["angle"] == 25 and row["status"] == "Cd criterion met"]
+    result = {"status": "requires three converged 25-degree meshes"}
+    if len(runs) != 3:
+        return result
+
+    runs.sort(key=lambda row: int(row["cells"]), reverse=True)
+    h1, h2, h3 = (int(row["cells"]) ** (-1 / 3) for row in runs)
+    fine, medium, coarse = (row["Cd"] for row in runs)
+    r21, r32 = h2 / h1, h3 / h2
+    d21, d32 = medium - fine, coarse - medium
+    result = {
+        "status": "monotonic positive order unavailable",
+        "r21": r21,
+        "r32": r32,
+        "coarse_to_fine_Cd_change": fine - coarse,
+        "medium_to_fine_Cd_change": fine - medium,
+    }
+    if r21 <= 1 or r32 <= 1 or d21 * d32 <= 0 or fine == 0:
+        return result
+
+    def difference_ratio(order):
+        return (r32**order - 1) / (1 - r21**(-order))
+
+    observed = d32 / d21
+    low, high = 1e-4, 12
+    if not difference_ratio(low) < observed < difference_ratio(high):
+        return result
+    for _ in range(60):
+        middle = (low + high) / 2
+        if difference_ratio(middle) < observed:
+            low = middle
+        else:
+            high = middle
+    order = (low + high) / 2
+    error = d21 / (r21**order - 1)
+    result.update(
+        status="monotonic Richardson estimate",
+        observed_order=order,
+        extrapolated_Cd=fine - error,
+        fine_GCI_percent=125 * abs(error / fine),
+    )
+    return result
+
+
 def main():
     with (RESULTS / "references.csv").open(newline="") as file:
         refs = list(csv.DictReader(file))
@@ -90,6 +136,11 @@ def main():
         writer = csv.DictWriter(file, columns)
         writer.writeheader()
         writer.writerows(rows)
+    uncertainty = mesh_uncertainty(rows)
+    with (RESULTS / "mesh-uncertainty.csv").open("w", newline="") as file:
+        writer = csv.DictWriter(file, uncertainty.keys())
+        writer.writeheader()
+        writer.writerow(uncertainty)
     display = "angle mesh status cells Cd Cd_std Cl Cl_std Cd_difference_Ahmed_percent Cd_difference_Meile_percent Cl_difference_Meile_percent".split()
     header = "| " + " | ".join(display) + " |"
     divider = "| " + " | ".join("---" for _ in display) + " |"

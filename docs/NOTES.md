@@ -28,3 +28,5 @@ The Python generator uses the OpenCASCADE kernel in Gmsh to round the nose and s
 ## Results
 
 The input CSV records the numerical values used. The summary script computes a mean and sample standard deviation for the last 500 force samples. The drift test compares that mean drag with the preceding 500. A small drift can coexist with persistent oscillations. Coefficient history and mesh sensitivity remain separate checks.
+
+The ParaView script reflects the half-model only for visualization. The full-looking wake and body therefore show the imposed symmetry. The pressure plot uses Cp = p / (U_inf^2 / 2), where OpenFOAM stores kinematic gauge pressure. The plotted colors interpolate the computed face values to points.

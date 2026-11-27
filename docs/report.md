@@ -6,7 +6,7 @@ The cases use the [recorded geometry and inlet conditions](../results/inputs.csv
 
 ## Mesh and iterative convergence
 
-The [study table](../results/study.md) records the cases actually run. The accompanying [CSV](../results/study.csv) includes cells, mesh quality, y+ and force variability as those measurements become available. A mesh-resolution assessment requires the three valid meshes at the lower slant. A drag mean is treated as meeting the iterative criterion only when two consecutive force windows satisfy the specified tolerance.
+The [study table](../results/study.md) records the cases actually run. The accompanying [CSV](../results/study.csv) includes cells, mesh quality, y+ and force variability as those measurements become available. The [mesh uncertainty CSV](../results/mesh-uncertainty.csv) reports force differences and an exploratory grid convergence index when the three drag means pass the drift criterion and admit a positive-order monotonic Richardson fit. It uses global cell count as a characteristic spacing for locally refined meshes. [Celik et al.](https://doi.org/10.1115/1.2960953) A drag mean is treated as meeting the iterative criterion only when two consecutive force windows satisfy the specified tolerance.
 
 ## Validation and limitations
 

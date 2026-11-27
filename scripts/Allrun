@@ -5,7 +5,7 @@ angle=${1:?Specify the rear slant angle}
 level=${2:?Specify coarse, medium, or fine}
 stage=${3:-all}
 ranks=${RANKS:-6}
-iterations=${ITERATIONS:-2000}
+iterations=${ITERATIONS:-1500}
 name="$angle-$level"
 case "$name" in
     25-coarse|25-medium|25-fine|35-medium) ;;

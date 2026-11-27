@@ -201,7 +201,7 @@ if __name__ == "__main__":
     parser.add_argument("angle", type=int, choices=(25, 35))
     parser.add_argument("level", choices=SPACING)
     parser.add_argument("--ranks", type=int, default=6)
-    parser.add_argument("--iterations", type=int, default=2000)
+    parser.add_argument("--iterations", type=int, default=1500)
     args = parser.parse_args()
     if args.ranks < 2 or args.iterations < 1:
         parser.error("Specify at least two ranks and one iteration")
