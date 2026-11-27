@@ -1,5 +1,5 @@
 angle,mesh,status,cells,max_nonorthogonality,max_skewness,mesh_memory_kib,layers_body_coverage_percent,yplus_min,yplus_max,yplus_mean,iterations,Cd,Cd_std,Cl,Cl_std,Cd_window_change_percent,Cd_difference_Ahmed_percent,Cd_difference_Meile_percent,Cl_difference_Meile_percent
-25,coarse,meshed,192533,57.0192,2.69669,876668,93.7,,,,,,,,,,,,
+25,coarse,Cd criterion met,192533,57.0192,2.69669,876668,93.7,4.730559e+00,1.782985e+02,6.000377e+01,1500,0.28733515,5.005007512665837e-08,0.3252956,0.0,1.6009179433482374e-06,0.8193508771929814,-3.9012876254180595,-5.711420289855063
 25,medium,pending,,,,,,,,,,,,,,,,,
 25,fine,pending,,,,,,,,,,,,,,,,,
 35,medium,pending,,,,,,,,,,,,,,,,,

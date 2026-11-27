@@ -2,6 +2,22 @@
 
 This project compares the wakes of two rear slant angles using steady incompressible RANS. The study uses the OpenCFD build recorded in [the environment log](results/environment.log). The [input CSV](results/inputs.csv) records the geometry and flow conditions. Both parametric surfaces passed OpenFOAM's closure check.
 
+
+![Velocity-colored Q criterion isosurface from the completed coarse case](results/25-coarse/figures/q-criterion.png)
+
+*Coarse Ahmed wake. ParaView reflects the simulated half-model around its symmetry plane.*
+
+## Results
+
+| Rear slant | Mesh | Cells | Mean Cd | Mean Cl | Status |
+| --- | --- | ---: | ---: | ---: | --- |
+| 25 degrees | Coarse | 192,533 | 0.28733515 | 0.3252956 | Cd criterion met |
+| 25 degrees | Medium | | | | In progress |
+| 25 degrees | Fine | | | | Pending |
+| 35 degrees | Medium | | | | Pending |
+
+The [study CSV](results/study.csv) includes force variability, mesh quality, y+, and differences from the experimental references.
+
 ## Reproduce
 
 Start the versioned environment from a WSL shell and change to this repository.

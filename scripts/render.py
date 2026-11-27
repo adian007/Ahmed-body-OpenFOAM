@@ -12,10 +12,15 @@ def open_case(filename, regions):
     source = pv.OpenFOAMReader(FileName=str(filename.resolve()))
     source.MeshRegions = regions
     source.CellArrays = ["U", "p"]
+    source.Createcelltopointfiltereddata = int("internalMesh" in regions)
     source.UpdatePipelineInformation()
     time = source.TimestepValues[-1]
     source.UpdatePipeline(time)
-    return source, time
+    fixed = pv.ForceTime(Input=source)
+    fixed.ForcedTime = time
+    fixed.IgnorePipelineTime = 1
+    fixed.UpdatePipeline()
+    return fixed, time
 
 
 def configure(view, position, focus, up, scale):
@@ -182,7 +187,8 @@ def compare(first, second, out):
         pv.AssignViewToLayout(view=view, layout=layout, hint=location)
         view.ViewTime = time
         cut = plane(source, [0, 1e-7, 0], [0, 1, 0])
-        configure(view, [1.37, -6, 0.32], [1.37, 0, 0.32], [0, 0, 1], 1.0)
+        cut.UpdatePipeline()
+        configure(view, [1.19, -6, 0.39], [1.19, 0, 0.39], [0, 0, 1], 0.88)
         color(cut, view, "U", (0, 55), "Magnitude")
         label(f"{angle} degree rear slant", view)
     layout.SetSize(1920, 1080)

@@ -1,6 +1,6 @@
 | angle | mesh | status | cells | Cd | Cd_std | Cl | Cl_std | Cd_difference_Ahmed_percent | Cd_difference_Meile_percent | Cl_difference_Meile_percent |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 25 | coarse | meshed | 192533 |  |  |  |  |  |  |  |
+| 25 | coarse | Cd criterion met | 192533 | 0.28733515 | 5.005007512665837e-08 | 0.3252956 | 0.0 | 0.8193508771929814 | -3.9012876254180595 | -5.711420289855063 |
 | 25 | medium | pending |  |  |  |  |  |  |  |  |
 | 25 | fine | pending |  |  |  |  |  |  |  |  |
 | 35 | medium | pending |  |  |  |  |  |  |  |  |

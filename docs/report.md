@@ -8,6 +8,8 @@ The cases use the [recorded geometry and inlet conditions](../results/inputs.csv
 
 The [study table](../results/study.md) records the cases actually run. The accompanying [CSV](../results/study.csv) includes cells, mesh quality, y+ and force variability as those measurements become available. The [mesh uncertainty CSV](../results/mesh-uncertainty.csv) reports force differences and an exploratory grid convergence index when the three drag means pass the drift criterion and admit a positive-order monotonic Richardson fit. It uses global cell count as a characteristic spacing for locally refined meshes. [Celik et al.](https://doi.org/10.1115/1.2960953) A drag mean is treated as meeting the iterative criterion only when two consecutive force windows satisfy the specified tolerance.
 
+The completed coarse grid passed checkMesh with 192,533 cells. The body had a mean y+ of 60.00377, with a local range of 4.730559 to 178.2985. The mean falls in the intended wall-function range, while local values extend on both sides. The final drag and lift means were 0.28733515 and 0.3252956. See the [logged mesh and force statistics](../results/study.csv).
+
 ## Validation and limitations
 
 The [reference CSV](../results/references.csv) records the experimental values and Reynolds numbers used for comparison. The original Ahmed value has a different Reynolds number from this simulation. The later Meile data are closer in Reynolds number, but their wind tunnel and floor boundary-layer development differ from this domain. The higher-angle coefficients were read from the experimental bars in Meile et al. Figure 4b. Its lift is near zero, so percentage differences in lift can be large even for a small absolute difference.
