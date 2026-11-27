@@ -183,6 +183,7 @@ functions
 internalField uniform {value};
 boundaryField
 {{
+    #includeEtc "caseDicts/setConstraintTypes"
     inlet {{ type {inlet} }}
     outlet {{ type {outlet} }}
     ground {{ type {wall} }}

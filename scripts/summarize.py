@@ -40,7 +40,14 @@ def summarize(angle, mesh, references):
             max_nonorthogonality=metric(r"non-orthogonality Max:\s*([\d.eE+-]+)", log),
             max_skewness=metric(r"Max skewness\s*=\s*([\d.eE+-]+)", log),
         )
-    yplus = sorted((run / "wallYPlus").glob("*/yPlus.dat"))
+    snappy_log = run / "snappyHexMesh.log"
+    if snappy_log.exists():
+        log = snappy_log.read_text(errors="replace")
+        row["mesh_memory_kib"] = metric(r"Memory per-node = \((\d+)\)", log)
+        row["layers_body_coverage_percent"] = metric(
+            r"^body\s+\d+\s+\d+\s+\S+\s+\S+\s+([\d.]+)\s*$", log
+        )
+    yplus = sorted((run / "wallYPlus").glob("*/yPlus.dat"), key=lambda p: float(p.parent.name))
     if yplus:
         for line in yplus[-1].read_text().splitlines():
             fields = line.split()
@@ -75,7 +82,7 @@ def main():
         refs = list(csv.DictReader(file))
     rows = [summarize(angle, mesh, refs) for angle, mesh in MATRIX]
     columns = (
-        "angle mesh status cells max_nonorthogonality max_skewness yplus_min yplus_max "
+        "angle mesh status cells max_nonorthogonality max_skewness mesh_memory_kib layers_body_coverage_percent yplus_min yplus_max "
         "yplus_mean iterations Cd Cd_std Cl Cl_std Cd_window_change_percent "
         "Cd_difference_Ahmed_percent Cd_difference_Meile_percent Cl_difference_Meile_percent"
     ).split()

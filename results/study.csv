@@ -1,5 +1,5 @@
-angle,mesh,status,cells,max_nonorthogonality,max_skewness,yplus_min,yplus_max,yplus_mean,iterations,Cd,Cd_std,Cl,Cl_std,Cd_window_change_percent,Cd_difference_Ahmed_percent,Cd_difference_Meile_percent,Cl_difference_Meile_percent
-25,coarse,pending,,,,,,,,,,,,,,,
-25,medium,pending,,,,,,,,,,,,,,,
-25,fine,pending,,,,,,,,,,,,,,,
-35,medium,pending,,,,,,,,,,,,,,,
+angle,mesh,status,cells,max_nonorthogonality,max_skewness,mesh_memory_kib,layers_body_coverage_percent,yplus_min,yplus_max,yplus_mean,iterations,Cd,Cd_std,Cl,Cl_std,Cd_window_change_percent,Cd_difference_Ahmed_percent,Cd_difference_Meile_percent,Cl_difference_Meile_percent
+25,coarse,meshed,192533,57.0192,2.69669,876668,93.7,,,,,,,,,,,,
+25,medium,pending,,,,,,,,,,,,,,,,,
+25,fine,pending,,,,,,,,,,,,,,,,,
+35,medium,pending,,,,,,,,,,,,,,,,,
