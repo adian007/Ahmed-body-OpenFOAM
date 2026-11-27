@@ -10,6 +10,8 @@ The [study table](../results/study.md) records the cases actually run. The accom
 
 The completed coarse grid passed checkMesh with 192,533 cells. The body had a mean y+ of 60.00377, with a local range of 4.730559 to 178.2985. The mean falls in the intended wall-function range, while local values extend on both sides. The final drag and lift means were 0.28733515 and 0.3252956. See the [logged mesh and force statistics](../results/study.csv).
 
+Mean drag decreased from the coarse grid through the medium and fine grids. The medium-to-fine change was -0.00438046 in Cd. The fine-grid convergence index is 2.40%, based on an apparent order of 3.10. The refinement ratios are close to unity, and cell counts describe only a global resolution scale. Treat the estimate as an indication of mesh sensitivity. The fine solution retained small force oscillations, with a final-window drag standard deviation of 0.000653606 and a window-to-window drift of 0.0079964%. [Mesh uncertainty CSV](../results/mesh-uncertainty.csv) · [Force and mesh measurements](../results/study.csv)
+
 ## Validation and limitations
 
 The [reference CSV](../results/references.csv) records the experimental values and Reynolds numbers used for comparison. The original Ahmed value has a different Reynolds number from this simulation. The later Meile data are closer in Reynolds number, but their wind tunnel and floor boundary-layer development differ from this domain. The higher-angle coefficients were read from the experimental bars in Meile et al. Figure 4b. Its lift is near zero, so percentage differences in lift can be large even for a small absolute difference.

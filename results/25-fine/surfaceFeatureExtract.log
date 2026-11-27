@@ -1,0 +1,76 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2606                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _481094f-20260618 OPENFOAM=2606 version=2606
+Arch   : "LSB;label=32;scalar=64"
+Exec   : surfaceFeatureExtract
+Date   : Nov 27 2026
+Time   : 21:30:08
+Host   : Adian
+PID    : 3805
+I/O    : uncollated
+Case   : /mnt/d/Fluid-dynamics/ahmed-body-openfoam/cases/runs/25-fine
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+memory pool : not available
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+
+--> FOAM Warning : allowSystemOperations : Allowing user-supplied system call operations.
+                   This can be a security risk if running untrusted cases
+                   through e.g. 'coded' on-the-fly-compilation functionality.
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+
+Note: Feature line extraction only valid on closed manifold surfaces
+
+Reading surfaceFeatureExtractDict
+
+Surfaces     : body.stl
+Output       : body
+Load options : offset
+Write options: writeObj=false writeVTK=off
+
+Statistics:
+Triangles    : 99554 in 1 region(s)
+Vertices     : 49779
+Bounding Box : (-1.38778e-17 -0.1945 0.05) (1.044 0.1945 0.338)
+
+Constructing feature set from included angle 150
+Selecting edges based purely on geometric tests: no
+
+Initial Feature set:
+    points : 4
+    edges  : 926
+    of which
+        region edges   : 0
+        external edges : 926
+        internal edges : 0
+
+Final Feature set:
+    points : 926
+    of which
+        convex             : 4
+        concave            : 0
+        mixed              : 0
+        non-feature        : 922
+    edges  : 926
+    of which
+        external edges     : 926
+        internal edges     : 0
+        flat edges         : 0
+        open edges         : 0
+        multiply connected : 0
+
+Writing extendedFeatureEdgeMesh to "/mnt/d/Fluid-dynamics/ahmed-body-openfoam/cases/runs/25-fine/constant/extendedFeatureEdgeMesh/body.extendedFeatureEdgeMesh"
+
+Writing featureEdgeMesh to "/mnt/d/Fluid-dynamics/ahmed-body-openfoam/cases/runs/25-fine/constant/triSurface/body.eMesh"
+ExecutionTime = 0.52 s  ClockTime = 2 s
+
+End
+

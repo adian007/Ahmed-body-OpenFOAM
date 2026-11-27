@@ -1,2 +1,2 @@
-status
-requires three converged 25-degree meshes
+status,r21,r32,coarse_to_fine_Cd_change,medium_to_fine_Cd_change,observed_order,extrapolated_Cd,fine_GCI_percent
+monotonic Richardson estimate,1.2141682314693243,1.1809617537482149,-0.01091801179999996,-0.0043804577999999594,3.099907374143495,0.2711073249045258,2.4011776775361864

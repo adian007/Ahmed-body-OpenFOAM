@@ -1,0 +1,72 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2606                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _481094f-20260618 OPENFOAM=2606 version=2606
+Arch   : "LSB;label=32;scalar=64"
+Exec   : potentialFoam -parallel -writephi -noFunctionObjects
+Date   : Nov 27 2026
+Time   : 21:31:39
+Host   : Adian
+PID    : 4247
+I/O    : uncollated
+Case   : /mnt/d/Fluid-dynamics/ahmed-body-openfoam/cases/runs/25-fine
+nProcs : 6
+Hosts  :
+(
+    (Adian 6)
+)
+Pstream initialized with:
+    node communication : off [type=host] (6 ranks, 1 nodes)
+    topology controls  : none
+    consensus exchange : 0 (tuning: 0)
+    exchange algorithm : 0
+    commsType          : nonBlocking
+    polling iterations : 0
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+memory pool : not available
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+
+--> FOAM Warning : allowSystemOperations : Allowing user-supplied system call operations.
+                   This can be a security risk if running untrusted cases
+                   through e.g. 'coded' on-the-fly-compilation functionality.
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 0
+
+
+potentialFlow: Operating solver in PISO mode
+
+Reading velocity field U
+
+Constructing pressure field p
+
+Constructing velocity potential field Phi
+
+No MRF models present
+
+
+Calculating potential flow
+GAMG:  Solving for Phi, Initial residual = 1, Final residual = 0.0059942, No Iterations 10
+GAMG:  Solving for Phi, Initial residual = 0.00328531, Final residual = 1.99476e-05, No Iterations 3
+GAMG:  Solving for Phi, Initial residual = 5.62226e-05, Final residual = 5.56804e-07, No Iterations 6
+GAMG:  Solving for Phi, Initial residual = 4.90454e-06, Final residual = 8.59455e-08, No Iterations 4
+GAMG:  Solving for Phi, Initial residual = 3.52215e-07, Final residual = 8.044e-08, No Iterations 1
+GAMG:  Solving for Phi, Initial residual = 1.16188e-07, Final residual = 5.51741e-08, No Iterations 1
+GAMG:  Solving for Phi, Initial residual = 7.20886e-08, Final residual = 7.20886e-08, No Iterations 0
+GAMG:  Solving for Phi, Initial residual = 7.20886e-08, Final residual = 7.20886e-08, No Iterations 0
+GAMG:  Solving for Phi, Initial residual = 7.20886e-08, Final residual = 7.20886e-08, No Iterations 0
+GAMG:  Solving for Phi, Initial residual = 7.20886e-08, Final residual = 7.20886e-08, No Iterations 0
+GAMG:  Solving for Phi, Initial residual = 7.20886e-08, Final residual = 7.20886e-08, No Iterations 0
+Continuity error = 0.000177856
+Interpolated velocity error = 1.15878e-05
+ExecutionTime = 1.74 s  ClockTime = 3 s
+
+End
+
+Finalising parallel run
